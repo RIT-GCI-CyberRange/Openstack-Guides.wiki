@@ -152,7 +152,7 @@ Host 100.65.*
     ProxyJump ssh.cyberrange.rit.edu
 ```
 
-One important note is that there is *no* client isolation on `SSHJumpNet`, which means that your machine, by default, will be able to communicate with any other machine on the network. This is not only a security risk (which will make people be disappointed in you) but could easily impact other users of the stack as well (which makes people angry at you.) The method to prevent this is to ensure that the security groups applied ONLY permit traffic from the jump host (`100.65.0.1`) over your SSH Port (TCP 22 by default) via the `SSHJumpNet` network. Any other `SSHJumpNet` traffic *must* be dropped. The rule that accomplishes this task is shown below:
+One important note is that there is *no* client isolation on `SSHJumpNet`, which means that your machine, by default, will be able to communicate with any other machine on the network. This is not only a security risk (which will make people be disappointed in you) but could easily impact other users of the stack as well (which makes people angry at you.) The method to prevent this is to ensure that the security groups applied ONLY permit traffic from the jump host (`100.65.1.1`) over your SSH Port (TCP 22 by default) via the `SSHJumpNet` network. Any other `SSHJumpNet` traffic *must* be dropped. The rule that accomplishes this task is shown below:
 
 ![Allowing SSH traffic via the jump host](https://raw.githubusercontent.com/gidoBOSSftw5731/Openstack-Guides/main/guide-images/sshjumpnet-01.png)
 
