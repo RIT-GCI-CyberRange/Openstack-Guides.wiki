@@ -216,3 +216,7 @@ While it's generally unwise to allow all ingress traffic via all protocols and p
 
 ![Picture of allowing all protocols](https://raw.githubusercontent.com/gidoBOSSftw5731/Openstack-Guides/3215f1a42da9d587376ad272fdc904e356439026/guide-images/globalallowgroup-01.png)
 
+### Additional Deployment Examples
+
+For additional examples that cover both Openstack CLI deployments as well as Ansible Openstack deployments, please see [these examples](https://github.com/RIT-GCI-CyberRange/Openstack-Guides/tree/main/Deployment%20Examples). Included in these scripts are thorough comments as well as a detailed README file that discusses each script in detail. 
+
