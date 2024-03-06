@@ -107,30 +107,56 @@ During a competition scenario you may be required to disconnect the competition 
  
 Make sure to change the ip after the comma to be the subnet of the new network in this case the gateway would be 192.168.10.1 because out network is 192.168.10.0/24. Click create. now every machine added to the network will receive the correct route for Rustdesk only. 
 
-4) This Rustdesk network will have port security enabled. We will create a custom security group to be used for this network only.
-
-![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-8.png)
-![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-9.png)
-
 5) Now we will create a router connected to external 249.
 
 ![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-10.png)
 
 6) Now we will add an interface connected to the Rustdesk network. Click on the newly created router and navigate to interfaces. Click add interface and select the Rustdesk network. Unless specified the IP of the interface will be x.x.x.1 so change it if that is not the gateway you are using for the Rustdesk connections.
 
+
 ![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-11.png)
 
-7) Edit the port you just created by clicking on it and in the top right click edit port. Check the port security box.
+7) Now navigate to your default security group and add the following rule (This allows Rustdesk connections):
 
 ![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-12.png)
-
-8) Click on security groups and ensure Rustdesk is selected, then click Update
-
-![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-13.png)
 
 9) Now you can add machines to the Rustdesk network by clicking on the dropdown for an instance and selecting Attach Interface.
 
 ![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-14.png)
+
+## CLI method
+1) source into your .rc file for the current project 
+
+2) Create the separate Rustdesk network:
+ 
+`openstack network create -- project <your project name> --enable-port-security Rustdesk`
+
+![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-15.png)
+
+3) Now create the subnet for the Rustdesk network
+
+`openstack subnet create --subnet-range 192.168.10.0/24 --gateway 192.168.10.1 --ip-version 4 --network Rustdesk --host-route 
+ destination=129.21.33.138/32,gateway=192.168.10.1 Rustdesk_subnet`
+
+![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-16.png)
+
+4) create the router that will only be used for Rust desk connections
+
+`openstack router create --project <your project> --external-gateway external249 Rustdesk`
+
+
+![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-17.png)
+
+5) create a network port that will be used to connect the Rustdesk network and router
+
+`openstack port create --network <your Rustdesk network ID> --fixed-ip subnet=<your Rustdesk_subnet network ID>,ip-address=192.168.10.1 --project<your 
+ project name> --enable-port-security Rustdesk`
+
+![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-18.png)
+
+6) connect the network to the router
+
+`openstack router add port <router ID> <port created in step 5 ID>`
 
 ## Common Issues
 1) no route to 192.168.10.1
