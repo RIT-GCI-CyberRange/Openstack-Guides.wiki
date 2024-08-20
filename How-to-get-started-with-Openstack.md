@@ -150,7 +150,7 @@ Common Errors
 
 - `channel 0: open failed: connect failed: No route to host or other connection type errors`
 
-    - Your VM is unable to be reached by SSHJump, Please check your network settings, and make sure your VM has picked up its SSHJumpNet IP. The Openstack dashboard only says if an IP address has been assigned, you must utilize the console if you want to verify if the VM actaully acquired an address.
+    - Your VM is unable to be reached by SSHJump, Please check your network settings, and make sure your VM has picked up its SSHJumpNet IP. The Openstack dashboard only says if an IP address has been assigned, you must utilize the console if you want to verify if the VM actaully acquired an address. Some linux distros only have a serial console, you can take the dashboard url of the VM and add /serial to access its serial console.
 
 ### Getting the Openstack CLI
 
