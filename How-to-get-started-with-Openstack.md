@@ -111,14 +111,14 @@ Here is a example of logging in using Windows and the downloaded private key.
 
 As the Cyber Range has a limited number of public IPv4 addresses, it is not practical to assign a public address to every machine in a project. To mitigate this issue, we have created a SSH Jump Box that allows you to SSH to your instances without a public IP address.
 
-In order to use the SSH Jump Box, you must first add your public SSH keys to Openstack as detailed above. After this has been done, visit https://people.rit.edu/~fffics/ and click the "Sync SSHJump Keys" button. This will add your public keys to the SSH Jump Box.
-
-Next, attach your machine to the `SSHJumpNet` network. This network does not have a default gateway or internet. SSHJump lives at `100.65.1.1`.
+Attach your machine to the `SSHJumpNet` network. This network does not have a default gateway or internet. SSHJump lives at `100.65.1.1`.
  It is not a given that your machine will gain an IP address automatically via DHCP on a secondary network, so it may be required to either set `SSHJumpNet` as your default/primary network interface or manually assign an IP address to the interface (e.g. using cloud-init to run `ip a add 100.65.x.x/16`.)
 
 Once your machine has an IP address on `SSHJumpNet`, you can SSH to your instance using the following command:
 
-ssh -J sshproxy@ssh.cyberrange.rit.edu <sshusername>@100.65.X.X
+`ssh -J sshproxy@ssh.cyberrange.rit.edu <sshusername>@100.65.X.X`
+
+You can also access the Web based SSH Client at [https://ssh.cyberrange.rit.edu](https://ssh.cyberrange.rit.edu) - This website allows direct access to machines on SSHJumpNet as well 
 
 Here is a example ~/.ssh/config to use with SSHJump system. this will automatically use SSHJump when trying to access anything on the 100.65.0.0/16 network. 
 
