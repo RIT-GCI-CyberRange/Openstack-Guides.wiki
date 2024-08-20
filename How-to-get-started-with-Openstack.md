@@ -118,34 +118,16 @@ Next, attach your machine to the `SSHJumpNet` network. This network does not hav
 
 Once your machine has an IP address on `SSHJumpNet`, you can SSH to your instance using the following command:
 
-ssh -J <ritusername>@ssh.cyberrange.rit.edu <sshusername>@100.65.X.X
+ssh -J sshproxy@ssh.cyberrange.rit.edu <sshusername>@100.65.X.X
 
-Do note that  ssh -i privatekey.pem  will only give your private key to the destination, not to SSHJump. Please see this except from the man page of SSH
-
-     -J destination
-             Connect to the target host by first making a ssh connection
-             to the jump host described by destination and then
-             establishing a TCP forwarding to the ultimate destination
-             from there.  Multiple jump hops may be specified separated
-             by comma characters.  This is a shortcut to specify a
-             ProxyJump configuration directive.  Note that configuration
-             directives supplied on the command-line generally apply to
-             the destination host and not any specified jump hosts.  Use
-             ~/.ssh/config to specify configuration for jump hosts.
-
-Here is a example ~/.ssh/config to give a custom private key to ssh to use with SSHJump system
+Here is a example ~/.ssh/config to use with SSHJump system. this will automatically use SSHJump when trying to access anything on the 100.65.0.0/16 network. 
 
 ```
 Host ssh.cyberrange.rit.edu
     HostName ssh.cyberrange.rit.edu
-    User <ritusername>
+    User sshproxy
     Port 22
-    IdentityFile ~/customkey.pem
-```
 
-Also another trick is to have all of 100.65.0.0/16 go over the proxy, You can add this before the above to have it automatically proxy over SSHJump for you without having to give -J
-
-```
 Host 100.65.*
     Port 22
     IdentityFile ~/openstackkey.pem
@@ -161,10 +143,6 @@ Since Openstack does not have the ability to create DROP rules in security group
 If you have a need to have a service open to the whole internet, you can set the Port Security Group on the port attached to `SSHJumpNet` separately. It's also desired that, if anything you are running has the ability to negatively affect other machines on the network, you specifically create a security group for that machine that only allows traffic from the jump host, including denying all egress traffic over the `SSHJumpNet` network. As Security Groups are stateful, there's no need to be concerned with Egress rules. 
 
 Common Errors
-
-- `<ritusername>@ssh.cyberrange.rit.edu: Permission denied (publickey)`
-
-    - This issue is causes by your username being wrong on the SSHJump host, or the Private Key was rejected, check all settings and resync your SSHJump keys
 
 - `<sshusername>@100.65.X.X: Permission denied (publickey).`
 
