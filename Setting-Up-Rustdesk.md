@@ -12,6 +12,10 @@
 
 ![](https://raw.githubusercontent.com/RIT-GCI-CyberRange/Openstack-Guides/main/guide-images/Rustdesk-3.png)
 
+If you are getting invalid key on connection, Add this to the key field on the client you are connecting with
+
+`3SLkCQnj7B6A1++0E3fZaN2M7MbusS82huuX+6bQBS8=`
+
 Now Rustdesk is ready to be run on windows.
 
 # Linux Installation
@@ -29,7 +33,7 @@ apt-get install -yq pwgen screen
 
 rustdesk_pw=`pwgen -1 -A -0 -B`
 
-rustdesk_config="9JiI6ISeltmIsIiI6ISawFmIsICOzEjLzMjLxIjL5ITMiojI5FGblJnIsICOzEjLzMjLxIjL5ITMiojI0N3boJye"
+rustdesk_config="9JSP4MlQRJmNrgVd1hmM4M1c1JWT30kMOFmWmNTRwsyKxEkNCdjauF1Qrx0UzIiOikXZrJCLiIiOikGchJCLiUHZl5CdpJnLldmbhJnclJWej5yazVGZ0NXdyJiOikXYsVmciwiI1RWZuQXay5SZn5WYyJXZil3Yus2clRGdzVnciojI0N3boJye"
 
 /bin/bash -l -c "/usr/bin/rustdesk --password $rustdesk_pw"
 
@@ -62,7 +66,7 @@ echo $rustdesk_id -- $rustdesk_pw
 ```
 rustdesk_pw=`pwgen -1 -A -0 -B`
 
-rustdesk_config="9JiI6ISeltmIsIiI6ISawFmIsICOzEjLzMjLxIjL5ITMiojI5FGblJnIsICOzEjLzMjLxIjL5ITMiojI0N3boJye"
+rustdesk_config="9JSP4MlQRJmNrgVd1hmM4M1c1JWT30kMOFmWmNTRwsyKxEkNCdjauF1Qrx0UzIiOikXZrJCLiIiOikGchJCLiUHZl5CdpJnLldmbhJnclJWej5yazVGZ0NXdyJiOikXYsVmciwiI1RWZuQXay5SZn5WYyJXZil3Yus2clRGdzVnciojI0N3boJye"
 
 /bin/bash -l -c "/usr/bin/rustdesk --password $rustdesk_pw"
 
