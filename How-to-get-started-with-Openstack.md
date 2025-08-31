@@ -111,14 +111,16 @@ Here is a example of logging in using Windows and the downloaded private key.
 
 As the Cyber Range has a limited number of public IPv4 addresses, it is not practical to assign a public address to every machine in a project. To mitigate this issue, we have created a SSH Jump Box that allows you to SSH to your instances without a public IP address.
 
-Attach your machine to the `SSHJumpNet` network. This network does not have a default gateway or internet. SSHJump lives at `100.65.1.1`.
- It is not a given that your machine will gain an IP address automatically via DHCP on a secondary network, so it may be required to either set `SSHJumpNet` as your default/primary network interface or manually assign an IP address to the interface (e.g. using cloud-init to run `ip a add 100.65.x.x/16`.)
+Attach your machine to the `MAIN-NAT` network. SSHJump lives at `100.65.1.84`.
+ It is not a given that your machine will gain an IP address automatically via DHCP on a secondary network, so it may be required to either set `MAIN-NAT` as your default/primary network interface or manually assign an IP address to the interface (e.g. using cloud-init to run `ip a add 100.65.x.x/16`.)
 
-Once your machine has an IP address on `SSHJumpNet`, you can SSH to your instance using the following command:
+Use a Floating IP to hop a router to the inside of your network to communicate with your machine. a great way to get in. 
+
+Once your machine has an IP address on `MAIN-NAT`, you can SSH to your instance using the following command:
 
 `ssh -J sshproxy@ssh.cyberrange.rit.edu <sshusername>@100.65.X.X`
 
-You can also access the Web based SSH Client at [https://ssh.cyberrange.rit.edu](https://ssh.cyberrange.rit.edu) - This website allows direct access to machines on SSHJumpNet as well 
+You can also access the Web based SSH Client at [https://ssh.cyberrange.rit.edu](https://ssh.cyberrange.rit.edu) - This website allows direct access to machines on MAIN-NAT as well 
 
 Here is a example ~/.ssh/config to use with SSHJump system. this will automatically use SSHJump when trying to access anything on the 100.65.0.0/16 network. 
 
@@ -134,13 +136,13 @@ Host 100.65.*
     ProxyJump ssh.cyberrange.rit.edu
 ```
 
-One important note is that there is *no* client isolation on `SSHJumpNet`, which means that your machine, by default, will be able to communicate with any other machine on the network. This is not only a security risk (which will make people be disappointed in you) but could easily impact other users of the stack as well (which makes people angry at you.) The method to prevent this is to ensure that the security groups applied ONLY permit traffic from the jump host (`100.65.1.1`) over your SSH Port (TCP 22 by default) via the `SSHJumpNet` network. Any other `SSHJumpNet` traffic *must* be dropped. The rule that accomplishes this task is shown below:
+One important note is that there is *no* client isolation on `MAIn-NAT`, which means that your machine, by default, will be able to communicate with any other machine on the network. This is not only a security risk (which will make people be disappointed in you) but could easily impact other users of the stack as well (which makes people angry at you.) The method to prevent this is to ensure that the security groups applied ONLY permit traffic from the jump host (`100.65.1.84`) over your SSH Port (TCP 22 by default) via the `MAIN-NAT` network. Any other `MAIN-NAT` traffic *must* be dropped. The rule that accomplishes this task is shown below:
 
 ![Allowing SSH traffic via the jump host](https://raw.githubusercontent.com/gidoBOSSftw5731/Openstack-Guides/main/guide-images/sshjumpnet-01.png)
 
 Since Openstack does not have the ability to create DROP rules in security groups, you *must* ensure that you do not have any ingress rules to allow traffic from `0.0.0.0` through. It is much preferred that you only whitelist RIT's network (which is detailed below.)
 
-If you have a need to have a service open to the whole internet, you can set the Port Security Group on the port attached to `SSHJumpNet` separately. It's also desired that, if anything you are running has the ability to negatively affect other machines on the network, you specifically create a security group for that machine that only allows traffic from the jump host, including denying all egress traffic over the `SSHJumpNet` network. As Security Groups are stateful, there's no need to be concerned with Egress rules. 
+If you have a need to have a service open to the whole internet, you can set the Port Security Group on the port attached to `MAIN-NAT` separately. It's also desired that, if anything you are running has the ability to negatively affect other machines on the network, you specifically create a security group for that machine that only allows traffic from the jump host, including denying all egress traffic over the `MAIN-NAT` network. As Security Groups are stateful, there's no need to be concerned with Egress rules. 
 
 Common Errors
 
@@ -150,7 +152,7 @@ Common Errors
 
 - `channel 0: open failed: connect failed: No route to host or other connection type errors`
 
-    - Your VM is unable to be reached by SSHJump, Please check your network settings, and make sure your VM has picked up its SSHJumpNet IP. The Openstack dashboard only says if an IP address has been assigned, you must utilize the console if you want to verify if the VM actaully acquired an address. Some linux distros only have a serial console, you can take the dashboard url of the VM and add /serial to access its serial console.
+    - Your VM is unable to be reached by SSHJump, Please check your network settings, and make sure your VM has picked up its MAIN-NAT IP. The Openstack dashboard only says if an IP address has been assigned, you must utilize the console if you want to verify if the VM actaully acquired an address. Some linux distros only have a serial console, you can take the dashboard url of the VM and add /serial to access its serial console.
 
 ### Getting the Openstack CLI
 
