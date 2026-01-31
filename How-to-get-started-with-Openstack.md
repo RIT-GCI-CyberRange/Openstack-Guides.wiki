@@ -118,7 +118,7 @@ Use a Floating IP to hop a router to the inside of your network to communicate w
 
 Once your machine has an IP address on `MAIN-NAT`, you can SSH to your instance using the following command:
 
-`ssh -J sshproxy@ssh.cyberrange.rit.edu <sshusername>@100.65.X.X`
+`ssh -J sshjump@ssh.cyberrange.rit.edu <sshusername>@100.65.X.X`
 
 You can also access the Web based SSH Client at [https://ssh.cyberrange.rit.edu](https://ssh.cyberrange.rit.edu) - This website allows direct access to machines on MAIN-NAT as well 
 
@@ -127,7 +127,7 @@ Here is a example ~/.ssh/config to use with SSHJump system. this will automatica
 ```
 Host ssh.cyberrange.rit.edu
     HostName ssh.cyberrange.rit.edu
-    User sshproxy
+    User sshjump
     Port 22
 
 Host 100.65.*
